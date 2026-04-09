@@ -1,0 +1,38 @@
+sudo iptables -L
+
+sudo iptables -F
+
+sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+sudo systemctl start vsftpd
+
+sudo systemctl start ssh
+
+sudo systemctl start apache2
+
+sudo iptables -A INPUT -j DROP
+
+
+
+sudo iptables -F
+
+sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT (ssh)
+
+sudo iptables -L
+
+sudo iptables -A INPUT -j DROP
+
+
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT (web)
+
+sudo iptables -A INPUT -j DROP
+
+
+
+sudo iptables -I INPUT -s 10.0.2.212 -j DROP
+
+sudo iptables -A INPUT -m mac --mac-source 00:00:b4:aa:c1:34 -j DROP
+
+
